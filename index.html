@@ -238,12 +238,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
           <div class="thumbs" id="thumbs"></div>
         </div>
         <div class="pinfo">
-          <span class="tag narrow">3 huecos · fondo pasante · muros no portantes</span>
+          <span class="tag narrow">3 huecos · con fondo o pasante · muros no portantes</span>
           <h3>Molde bloquetera de 3 huecos</h3>
           <p class="desc">Plancha de acero de 1.5 mm reforzada con platina, machos fijos y manijas largas para desmoldar de pie. Pesa 9.3 kg: lo mueves todo el día sin cansarte, a diferencia de los moldes de plancha gruesa de 2.5 a 3 mm.</p>
 
           <p class="label">Medida de la bloqueta</p>
           <div class="sizes" id="sizes"></div>
+
+          <p class="label">Fondo del bloque (mismo precio)</p>
+          <div class="sizes" id="fondos"></div>
 
           <p class="label">Cantidad</p>
           <div class="qty-row">
@@ -256,7 +259,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
           <dl class="specs">
             <div><dt>Bloque que produce</dt><dd>12 × 20 × 40 cm o 13 × 20 × 40 cm</dd></div>
             <div><dt>Uso</dt><dd>Muros no portantes: tabiquería, divisiones y cercos</dd></div>
-            <div><dt>Huecos</dt><dd>3, fondo pasante</dd></div>
+            <div><dt>Huecos</dt><dd>3, fondo pasante o con fondo de 1.5 cm (tú eliges)</dd></div>
             <div><dt>Pared del bloque</dt><dd>2.9 cm</dd></div>
             <div><dt>Cemento por bloque</dt><dd>≈ 1 kg (mezcla 1:6)</dd></div>
             <div><dt>Producción</dt><dd>Hasta ~50 bloques al día</dd></div>
@@ -274,7 +277,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
       <h2>Todo lo que recibes</h2>
       <p class="sub">No te vendemos un fierro: te entregamos lo necesario para que tus bloques salgan bien desde el primer día.</p>
       <div class="stack">
-        <div class="row"><div><b>Molde de 3 huecos, fondo pasante</b><small>12 o 13 cm, listo para producir</small></div><span>S/ 270–280</span></div>
+        <div class="row"><div><b>Molde de 3 huecos, con fondo o pasante</b><small>12 o 13 cm, tú eliges el fondo, listo para producir</small></div><span>S/ 270–280</span></div>
         <div class="row"><div><b>Guía de mezcla y desmolde</b><small>Dosificación con balde, prueba de la bola, curado</small></div><span>Incluido</span></div>
         <div class="row"><div><b>Soporte por WhatsApp en tu primer lote</b><small>Mándanos fotos de tus primeros bloques y te decimos qué ajustar</small></div><span>Incluido</span></div>
         <div class="row"><div><b>Garantía de 1 año</b><small>Si se desuelda o se dobla, lo reparamos o cambiamos</small></div><span>Incluido</span></div>
@@ -380,6 +383,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
       <details><summary>¿Cómo se paga?</summary><p>Con Yape o Plin. Adelantas el 50% para preparar tu pedido y pagas el 50% restante en persona en la contra entrega, o cuando tu molde ya esté en la agencia Shalom de destino.</p></details>
       <details><summary>¿Puedo ver el molde antes de comprar?</summary><p>Sí. Puedes visitar el taller en Ventanilla, Lima. Escríbenos por WhatsApp para coordinar el día.</p></details>
       <details><summary>¿Qué mezcla se usa?</summary><p>Cemento y arena gruesa en proporción 1:6, con poca agua. Cada bloque lleva cerca de 1 kg de cemento. La guía que viene con el molde trae las medidas con balde y la prueba de la bola para no pasarte de agua.</p></details>
+      <details><summary>¿Qué diferencia hay entre fondo pasante y con fondo?</summary><p>Con el molde pasante el bloque sale sin fondo: los huecos lo atraviesan de lado a lado. Con el molde con fondo, los huecos quedan cerrados por un lado con un fondo estándar de 1.5 cm. El precio es el mismo: tú eliges al hacer el pedido.</p></details>
       <details><summary>¿Hacen moldes de otras medidas?</summary><p>Consúltanos por WhatsApp. Somos un taller de metalmecánica y evaluamos pedidos a medida.</p></details>
     </div>
   </section>
@@ -428,6 +432,10 @@ const PRODUCTS = [
   {id:"m12", name:"Molde bloquetera 12 cm", size:"12 cm", dims:"12 × 20 × 40", price:270, uso:"Tabiquería y divisiones interiores"},
   {id:"m13", name:"Molde bloquetera 13 cm", size:"13 cm", dims:"13 × 20 × 40", price:280, uso:"Tabiquería y cercos: más robusto"}
 ];
+const FONDOS = [
+  {id:"pasante", name:"Fondo pasante", dims:"Sin fondo", u:"Los huecos atraviesan el bloque", short:"fondo pasante"},
+  {id:"fondo", name:"Con fondo", dims:"Fondo de 1.5 cm", u:"Fondo estándar de 1.5 cm", short:"con fondo de 1.5 cm"}
+];
 const PHOTOS = [
   ["molde-estudio-1","Molde negro con asas extendidas junto a una bloqueta de 3 huecos"],
   ["molde-estudio-2","Detalle de las soldaduras y los machos del molde"],
@@ -444,6 +452,8 @@ const soles = n => "S/ " + n.toLocaleString("es-PE");
 
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("cart-moldes") || "{}"); } catch(e) {}
+// pedidos guardados antes de la opción de fondo eran pasantes
+Object.keys(cart).forEach(k => { if(!k.includes(":")){ cart[k+":pasante"] = cart[k]; delete cart[k]; } });
 const save = () => { try { localStorage.setItem("cart-moldes", JSON.stringify(cart)); } catch(e) {} };
 
 // gallery
@@ -457,7 +467,7 @@ PHOTOS.forEach(([f,alt],i) => {
 });
 
 // sizes
-let sel = PRODUCTS[0].id, q = 1;
+let sel = PRODUCTS[0].id, fsel = FONDOS[0].id, q = 1;
 const sizes = $("#sizes");
 PRODUCTS.forEach(p => {
   const b = document.createElement("button");
@@ -466,6 +476,14 @@ PRODUCTS.forEach(p => {
   b.onclick = () => { sel = p.id; sizes.querySelectorAll(".size:not(.soon)").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
   sizes.appendChild(b);
 });
+const fondos = $("#fondos");
+FONDOS.forEach(f => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "size" + (f.id===fsel ? " on" : "");
+  b.innerHTML = `<strong>${f.name}</strong><small>${f.dims}</small><span class="u">${f.u}</span>`;
+  b.onclick = () => { fsel = f.id; fondos.querySelectorAll(".size").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+  fondos.appendChild(b);
+});
 const soon = document.createElement("div");
 soon.className = "size soon";
 soon.innerHTML = `<strong>15 cm <span class="badge">PRÓXIMAMENTE</span></strong><small>Bloque 15 × 20 × 40 cm · 2 huecos</small><span class="u">Portante: para muros que cargan, alternativa al King Kong</span><span class="p">${soles(290)}</span><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero que me avisen cuando salga el molde de 15 cm (portante).")}" target="_blank" rel="noopener">Avísame cuando salga →</a>`;
@@ -473,26 +491,31 @@ sizes.appendChild(soon);
 $("#qMinus").onclick = () => { q = Math.max(1, q-1); $("#qVal").value = q; };
 $("#qPlus").onclick = () => { q = Math.min(50, q+1); $("#qVal").value = q; };
 $("#addBtn").onclick = () => {
-  cart[sel] = (cart[sel]||0) + q; q = 1; $("#qVal").value = 1;
+  const key = sel + ":" + fsel; cart[key] = (cart[key]||0) + q; q = 1; $("#qVal").value = 1;
   save(); render();
   const t = $("#toast"); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 1400);
 };
 
 // cart
+const cartLines = () => Object.keys(cart).filter(k => cart[k] > 0).map(k => {
+  const [id, fid] = k.split(":");
+  const p = PRODUCTS.find(x => x.id === id), f = FONDOS.find(x => x.id === fid);
+  return p && f ? {k, p, f, n: cart[k]} : null;
+}).filter(Boolean);
 function render(){
-  const lines = PRODUCTS.filter(p => cart[p.id] > 0);
-  const units = lines.reduce((a,p)=>a+cart[p.id],0);
-  const total = lines.reduce((a,p)=>a+cart[p.id]*p.price,0);
+  const lines = cartLines();
+  const units = lines.reduce((a,l)=>a+l.n,0);
+  const total = lines.reduce((a,l)=>a+l.n*l.p.price,0);
   $("#count").textContent = units;
   $("#barTotal").textContent = units ? `${units} molde${units>1?"s":""} · ${soles(total)}` : "S/ 0";
   $("#total").textContent = soles(total);
   $("#totalLabel").textContent = `Total (${units} molde${units===1?"":"s"})`;
   $("#sendBtn").disabled = !units;
-  $("#items").innerHTML = lines.length ? lines.map(p => `
+  $("#items").innerHTML = lines.length ? lines.map(l => `
     <div class="item">
       <img src="img/molde-negro-top.webp" alt="">
-      <div class="n"><strong>${p.name}</strong><small>${soles(p.price)} c/u</small></div>
-      <div class="qty"><button type="button" data-d="${p.id}" data-v="-1">−</button><output>${cart[p.id]}</output><button type="button" data-d="${p.id}" data-v="1">+</button></div>
+      <div class="n"><strong>${l.p.name}</strong><small>${l.f.name === "Con fondo" ? "Con fondo de 1.5 cm" : "Fondo pasante"} · ${soles(l.p.price)} c/u</small></div>
+      <div class="qty"><button type="button" data-d="${l.k}" data-v="-1">−</button><output>${l.n}</output><button type="button" data-d="${l.k}" data-v="1">+</button></div>
     </div>`).join("") : `<p class="empty">Aún no agregas moldes. Elige una medida y toca “Agregar al pedido”.</p>`;
 }
 $("#items").onclick = e => {
@@ -517,15 +540,15 @@ $("#entrega").onchange = e => {
 $("#orderForm").onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target);
-  const lines = PRODUCTS.filter(p => cart[p.id] > 0);
+  const lines = cartLines();
   if(!lines.length) return;
-  const total = lines.reduce((a,p)=>a+cart[p.id]*p.price,0);
+  const total = lines.reduce((a,l)=>a+l.n*l.p.price,0);
   const ent = f.get("entrega");
   const ENT = {shalom:"Envío gratis por Shalom", contra:"Contra entrega (Panamericana Norte)", recojo:"Recojo en el taller (Ventanilla)"};
   const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const code = "PF-" + Array.from({length:4}, () => ABC[Math.floor(Math.random()*ABC.length)]).join("");
   let msg = `Hola, quiero este pedido *${code}*\n\n`;
-  lines.forEach(p => { msg += `• ${cart[p.id]} x ${p.name} (${soles(p.price)} c/u) = ${soles(cart[p.id]*p.price)}\n`; });
+  lines.forEach(l => { msg += `• ${l.n} x ${l.p.name}, ${l.f.short} (${soles(l.p.price)} c/u) = ${soles(l.n*l.p.price)}\n`; });
   msg += `\n*Total: ${soles(total)}*\n\n`;
   msg += `Nombre: ${f.get("nombre").trim()}\n`;
   msg += `Entrega: ${ENT[ent]}\n`;
