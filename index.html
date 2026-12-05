@@ -158,6 +158,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
   .hero-img{aspect-ratio:4/5}
   .usage{grid-template-columns:320px 1fr;gap:34px}
   .usage .steps{grid-template-columns:1fr}
+  .usage-flip{grid-template-columns:1fr 320px}
   .product{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:22px;gap:34px}
   .steps{grid-template-columns:repeat(3,1fr)}
   .steps.four{grid-template-columns:repeat(4,1fr)}
@@ -327,7 +328,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
       <p class="sub">Sin máquinas ni electricidad. Solo el molde, tu mezcla y un piso firme.</p>
       <div class="usage">
       <div class="usage-video">
-        <video id="usoVideo" muted loop playsinline preload="none" poster="img/uso-poster.webp" aria-label="Video: llenado, enrase y desmolde del molde">
+        <video id="usoVideo" class="lazyvid" muted loop playsinline preload="none" poster="img/uso-poster.webp" aria-label="Video: llenado, enrase y desmolde del molde">
           <source src="video/asi-se-usa.mp4" type="video/mp4">
         </video>
       </div>
@@ -336,6 +337,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
         <div class="step"><h4>Compacta</h4><p>Agita y apisona entre capas hasta que la mezcla quede firme y al ras del borde.</p></div>
         <div class="step"><h4>Desmolda</h4><p>Voltea el molde y retíralo con las manijas. Riega el bloque una vez al día por 7 días.</p></div>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="usage usage-flip">
+        <div>
+          <span class="tag narrow">Resultado final</span>
+          <h2>Así quedan tus bloques</h2>
+          <p class="sub" style="margin-bottom:18px">Estos bloques ya tienen 7 días de riego: curados y listos para asentar en el muro.</p>
+          <ul class="badges" style="margin-top:0">
+            <li>Riego diario por 7 días</li>
+            <li>Huecos y paredes parejos</li>
+            <li>Listos para el muro</li>
+          </ul>
+          <div class="cta-row" style="margin-top:22px"><a class="cta" href="#molde">Elegir mi molde</a></div>
+        </div>
+        <div class="usage-video">
+          <video class="lazyvid" muted loop playsinline preload="none" poster="img/curado-poster.webp" aria-label="Video: bloques ya curados, vistos de cerca y presionados con la mano">
+            <source src="video/bloques-curados.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
     </div>
   </section>
@@ -563,11 +587,12 @@ render();
 
 // videos: respetan "reducir movimiento" y el uso usa solo cuando se ve en pantalla
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const hv = $("#heroVideo"), uv = $("#usoVideo");
-if(still){ hv.removeAttribute("autoplay"); hv.pause(); hv.controls = true; uv.controls = true; }
+const hv = $("#heroVideo"), lazy = [...document.querySelectorAll(".lazyvid")];
+if(still){ hv.removeAttribute("autoplay"); hv.pause(); hv.controls = true; lazy.forEach(v => v.controls = true); }
 else if("IntersectionObserver" in window){
-  new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ uv.preload = "auto"; uv.play().catch(()=>{}); } else uv.pause(); }), {threshold:.4}).observe(uv);
-} else { uv.controls = true; }
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if(e.isIntersecting){ v.preload = "auto"; v.play().catch(()=>{}); } else v.pause(); }), {threshold:.4});
+  lazy.forEach(v => io.observe(v));
+} else { lazy.forEach(v => v.controls = true); }
 
 // calculadora (precios referenciales nov 2026)
 const CEM_SACO = 29, CEM_KG = 42.5, ARENA_M3 = 60, KK = 0.90; // pandereta
