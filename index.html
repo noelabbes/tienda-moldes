@@ -274,7 +274,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
       <h2>Todo lo que recibes</h2>
       <p class="sub">No te vendemos un fierro: te entregamos lo necesario para que tus bloques salgan bien desde el primer día.</p>
       <div class="stack">
-        <div class="row"><div><b>Molde de 3 huecos, fondo pasante</b><small>12 o 13 cm, listo para producir</small></div><span>S/ 260–270</span></div>
+        <div class="row"><div><b>Molde de 3 huecos, fondo pasante</b><small>12 o 13 cm, listo para producir</small></div><span>S/ 270–280</span></div>
         <div class="row"><div><b>Guía de mezcla y desmolde</b><small>Dosificación con balde, prueba de la bola, curado</small></div><span>Incluido</span></div>
         <div class="row"><div><b>Soporte por WhatsApp en tu primer lote</b><small>Mándanos fotos de tus primeros bloques y te decimos qué ajustar</small></div><span>Incluido</span></div>
         <div class="row"><div><b>Garantía de 1 año</b><small>Si se desuelda o se dobla, lo reparamos o cambiamos</small></div><span>Incluido</span></div>
@@ -425,8 +425,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
 <script>
 const WHATSAPP = "51937631135";
 const PRODUCTS = [
-  {id:"m12", name:"Molde bloquetera 12 cm", size:"12 cm", dims:"12 × 20 × 40", price:260, uso:"Tabiquería y divisiones interiores"},
-  {id:"m13", name:"Molde bloquetera 13 cm", size:"13 cm", dims:"13 × 20 × 40", price:270, uso:"Tabiquería y cercos: más robusto"}
+  {id:"m12", name:"Molde bloquetera 12 cm", size:"12 cm", dims:"12 × 20 × 40", price:270, uso:"Tabiquería y divisiones interiores"},
+  {id:"m13", name:"Molde bloquetera 13 cm", size:"13 cm", dims:"13 × 20 × 40", price:280, uso:"Tabiquería y cercos: más robusto"}
 ];
 const PHOTOS = [
   ["molde-estudio-1","Molde negro con asas extendidas junto a una bloqueta de 3 huecos"],
@@ -566,7 +566,7 @@ function calc(){
   $("#rC").textContent = soles(Math.round(cB));
   $("#rK").textContent = soles(Math.round(cK));
   $("#rA").textContent = soles(Math.round(ah));
-  $("#rP").textContent = `El molde se paga solo con unos ${Math.ceil(260/perM2)} m² de muro. Tu muro tiene ${a.toFixed(1)} m².`;
+  $("#rP").textContent = `El molde se paga solo con unos ${Math.ceil(270/perM2)} m² de muro. Tu muro tiene ${a.toFixed(1)} m².`;
 }
 $("#cL").oninput = $("#cH").oninput = calc; calc();
 </script>
