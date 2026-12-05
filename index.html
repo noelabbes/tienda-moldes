@@ -48,8 +48,16 @@ h1 em{font-style:normal;color:var(--yellow)}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--yellow);color:var(--yellow-ink);font-weight:800;padding:15px 22px;border-radius:12px;text-decoration:none;font-size:16px}
 .cta.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px}
-.hero-img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero-img{border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.hero-img img,.hero-img video{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero-img{aspect-ratio:1/1;position:relative}
+.hero-img .live{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(18,19,20,.72);backdrop-filter:blur(6px);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.hero-img .live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(37,211,102,.22);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.hero-img .live i{animation:none}}
+.usage{display:grid;gap:20px;align-items:center}
+.usage-video{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);aspect-ratio:9/16;max-width:320px;width:100%;margin:0 auto;border:1px solid var(--line)}
+.usage-video video{width:100%;height:100%;object-fit:cover}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .badges li{list-style:none;font-size:13px;border:1px solid var(--line);padding:6px 11px;border-radius:99px;color:var(--concrete)}
 
@@ -147,6 +155,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
   body{padding-bottom:0}
   .hero{padding:64px 0 40px}
   .hero .wrap{grid-template-columns:1.05fr 1fr}
+  .hero-img{aspect-ratio:4/5}
+  .usage{grid-template-columns:320px 1fr;gap:34px}
+  .usage .steps{grid-template-columns:1fr}
   .product{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:22px;gap:34px}
   .steps{grid-template-columns:repeat(3,1fr)}
   .steps.four{grid-template-columns:repeat(4,1fr)}
@@ -208,7 +219,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
           <li>Pago con Yape o Plin</li>
         </ul>
       </div>
-      <div class="hero-img"><img src="img/molde-negro-angulo.webp" alt="Molde metálico para bloquetas junto a una bloqueta de 3 huecos recién desmoldada" fetchpriority="high"></div>
+      <div class="hero-img">
+        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.webp" aria-label="Video: dos bloquetas recién desmoldadas y el molde metálico con sus asas">
+          <source src="video/hero-desmolde.mp4" type="video/mp4">
+        </video>
+        <span class="live"><i></i>Así salen los bloques</span>
+      </div>
     </div>
   </section>
 
@@ -218,7 +234,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
       <p class="sub">Elige la medida, la cantidad y agrégalo a tu pedido.</p>
       <div class="product">
         <div>
-          <div class="gallery-main"><img id="mainImg" src="img/molde-negro-top.webp" alt="Molde para bloquetas visto desde arriba"></div>
+          <div class="gallery-main"><img id="mainImg" src="img/molde-estudio-1.webp" alt="Molde negro con asas extendidas junto a una bloqueta de 3 huecos"></div>
           <div class="thumbs" id="thumbs"></div>
         </div>
         <div class="pinfo">
@@ -306,10 +322,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
     <div class="wrap">
       <h2>Así se usa</h2>
       <p class="sub">Sin máquinas ni electricidad. Solo el molde, tu mezcla y un piso firme.</p>
+      <div class="usage">
+      <div class="usage-video">
+        <video id="usoVideo" muted loop playsinline preload="none" poster="img/uso-poster.webp" aria-label="Video: llenado, enrase y desmolde del molde">
+          <source src="video/asi-se-usa.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="steps">
         <div class="step"><h4>Llena</h4><p>Prepara la mezcla 1:6 de cemento y arena gruesa, y llena el molde por capas.</p></div>
         <div class="step"><h4>Compacta</h4><p>Agita y apisona entre capas hasta que la mezcla quede firme y al ras del borde.</p></div>
         <div class="step"><h4>Desmolda</h4><p>Voltea el molde y retíralo con las manijas. Riega el bloque una vez al día por 7 días.</p></div>
+      </div>
       </div>
     </div>
   </section>
@@ -406,6 +429,8 @@ const PRODUCTS = [
   {id:"m13", name:"Molde bloquetera 13 cm", size:"13 cm", dims:"13 × 20 × 40", price:270, uso:"Tabiquería y cercos: más robusto"}
 ];
 const PHOTOS = [
+  ["molde-estudio-1","Molde negro con asas extendidas junto a una bloqueta de 3 huecos"],
+  ["molde-estudio-2","Detalle de las soldaduras y los machos del molde"],
   ["molde-negro-top","Molde visto desde arriba con su bloqueta"],
   ["molde-negro-angulo","Molde con asas extendidas junto a la bloqueta"],
   ["molde-machos-top","Interior del molde con los 3 machos"],
@@ -511,6 +536,14 @@ $("#orderForm").onsubmit = e => {
 };
 
 render();
+
+// videos: respetan "reducir movimiento" y el uso usa solo cuando se ve en pantalla
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hv = $("#heroVideo"), uv = $("#usoVideo");
+if(still){ hv.removeAttribute("autoplay"); hv.pause(); hv.controls = true; uv.controls = true; }
+else if("IntersectionObserver" in window){
+  new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ uv.preload = "auto"; uv.play().catch(()=>{}); } else uv.pause(); }), {threshold:.4}).observe(uv);
+} else { uv.controls = true; }
 
 // calculadora (precios referenciales nov 2026)
 const CEM_SACO = 29, CEM_KG = 42.5, ARENA_M3 = 60, KK = 0.90; // pandereta
