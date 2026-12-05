@@ -258,7 +258,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
           <div class="lote"><i></i>Fabricamos por lotes, a pedido: tu molde sale en 5 días.</div>
 
           <dl class="specs">
-            <div><dt>Bloque que produce</dt><dd>12 × 20 × 40 cm o 13 × 20 × 40 cm</dd></div>
+            <div><dt>Bloque que produce</dt><dd>12 × 19 × 39 cm o 13 × 19 × 39 cm</dd></div>
             <div><dt>Uso</dt><dd>Muros no portantes: tabiquería, divisiones y cercos</dd></div>
             <div><dt>Huecos</dt><dd>3, fondo pasante o con fondo de 1.5 cm (tú eliges)</dd></div>
             <div><dt>Pared del bloque</dt><dd>2.9 cm</dd></div>
@@ -399,7 +399,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
     <div class="wrap">
       <h2>Preguntas frecuentes</h2>
       <details><summary>¿Cuál medida me conviene, 12 o 13 cm?</summary><p>Las dos son para muros no portantes. El de 12 cm es para tabiquería y divisiones interiores. El de 13 cm también sirve para tabiquería, pero es más robusto y está pensado para cercos perimetrales. Si tienes dudas, escríbenos qué vas a construir y te orientamos.</p></details>
-      <details><summary>¿Sirven para muros portantes?</summary><p>No. Los bloques de 12 y 13 cm son para muros que no cargan peso de la estructura: tabiques, divisiones y cercos. Para muros portantes estamos por lanzar el molde de 15 × 20 × 40 cm de 2 huecos. Puedes pedir que te avisemos cuando salga.</p></details>
+      <details><summary>¿Sirven para muros portantes?</summary><p>No. Los bloques de 12 y 13 cm son para muros que no cargan peso de la estructura: tabiques, divisiones y cercos. Para muros portantes estamos por lanzar el molde de 14 × 19 × 39 cm de 2 huecos. Puedes pedir que te avisemos cuando salga.</p></details>
       <details><summary>¿Envían a provincia? ¿Cuánto cuesta el envío?</summary><p>El envío por Shalom es gratis a todo el Perú. Recoges el molde en la agencia de tu ciudad con tu DNI.</p></details>
       <details><summary>¿En cuánto tiempo llega?</summary><p>Fabricamos cada molde a pedido: 4 días en el taller y al quinto día lo entregamos en Shalom o en la contra entrega. Desde la agencia, Shalom tarda lo normal hasta tu ciudad.</p></details>
       <details><summary>¿Qué cubre la garantía?</summary><p>Un año contra desoldaduras, dobleces o fallas del molde por uso normal. Lo reparamos o lo cambiamos.</p></details>
@@ -453,8 +453,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
 <script>
 const WHATSAPP = "51937631135";
 const PRODUCTS = [
-  {id:"m12", name:"Molde bloquetera 12 cm", size:"12 cm", dims:"12 × 20 × 40", price:270, uso:"Tabiquería y divisiones interiores"},
-  {id:"m13", name:"Molde bloquetera 13 cm", size:"13 cm", dims:"13 × 20 × 40", price:280, uso:"Tabiquería y cercos: más robusto"}
+  {id:"m12", name:"Molde bloquetera 12 cm", size:"12 cm", dims:"12 × 19 × 39", price:270, uso:"Tabiquería y divisiones interiores"},
+  {id:"m13", name:"Molde bloquetera 13 cm", size:"13 cm", dims:"13 × 19 × 39", price:280, uso:"Tabiquería y cercos: más robusto"}
 ];
 const FONDOS = [
   {id:"pasante", name:"Fondo pasante", dims:"Sin fondo", u:"Los huecos atraviesan el bloque", short:"fondo pasante"},
@@ -510,7 +510,7 @@ FONDOS.forEach(f => {
 });
 const soon = document.createElement("div");
 soon.className = "size soon";
-soon.innerHTML = `<strong>15 cm <span class="badge">PRÓXIMAMENTE</span></strong><small>Bloque 15 × 20 × 40 cm · 2 huecos</small><span class="u">Portante: para muros que cargan, alternativa al King Kong</span><span class="p">${soles(290)}</span><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero que me avisen cuando salga el molde de 15 cm (portante).")}" target="_blank" rel="noopener">Avísame cuando salga →</a>`;
+soon.innerHTML = `<strong>14 cm <span class="badge">PRÓXIMAMENTE</span></strong><small>Bloque 14 × 19 × 39 cm · 2 huecos</small><span class="u">Portante: para muros que cargan, alternativa al King Kong</span><span class="p">${soles(290)}</span><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero que me avisen cuando salga el molde de 14 cm (portante).")}" target="_blank" rel="noopener">Avísame cuando salga →</a>`;
 sizes.appendChild(soon);
 $("#qMinus").onclick = () => { q = Math.max(1, q-1); $("#qVal").value = q; };
 $("#qPlus").onclick = () => { q = Math.min(50, q+1); $("#qVal").value = q; };
@@ -595,10 +595,10 @@ else if("IntersectionObserver" in window){
 } else { lazy.forEach(v => v.controls = true); }
 
 // calculadora (precios referenciales nov 2026)
-const CEM_SACO = 29, CEM_KG = 42.5, ARENA_M3 = 60, KK = 0.90; // pandereta
-const BLQ_M2 = 1 / (0.415 * 0.215);   // bloque 40x20 + junta 1.5 cm
+const CEM_SACO = 29, CEM_KG = 45.9, ARENA_M3 = 60, KK = 0.90; // pandereta
+const BLQ_M2 = 1 / (0.405 * 0.205);   // bloque 39x19 + junta 1.5 cm
 const KK_M2 = 1 / (0.245 * 0.105);    // pandereta de soga 23x9 + junta 1.5 cm
-const ARENA_BLQ = 0.006;              // m3 de arena gruesa por bloque (1:6)
+const ARENA_BLQ = 0.0056;             // m3 de arena gruesa por bloque (1:6); base 0.006 escalada x (39x19)/(40x20)
 function calc(){
   const a = Math.max(0, parseFloat($("#cL").value)||0) * Math.max(0, parseFloat($("#cH").value)||0);
   if(!a){ ["#rB","#rS","#rC","#rK","#rA"].forEach(x=>$(x).textContent="–"); $("#rP").textContent=""; return; }
